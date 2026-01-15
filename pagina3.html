@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información - Trastornos Alimenticios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f0c29; /* Fondo oscuro profundo */
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ================= BANNER EN MOVIMIENTO ================= */
+        .marquee-container {
+            background: linear-gradient(90deg, #FF416C, #FF4B2B);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(255, 65, 108, 0.5);
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+
+        .marquee-item {
+            display: inline-block;
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin: 0 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        /* ================= FIN BANNER ================= */
+
+        main { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+
+        header {
+            /* Fondo con imagen mezclada */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=1000&fit=crop') center/cover;
+            padding: 100px 40px;
+            text-align: center;
+            border-radius: 30px;
+            margin-bottom: 50px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        header h1 {
+            font-size: 4em;
+            font-weight: 800;
+            /* Texto con degradado neón */
+            background: linear-gradient(to right, #f857a6, #ff5858);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        header p { font-size: 1.5em; color: #d1d1d1; }
+
+        .warning-banner {
+            background: linear-gradient(135deg, rgba(255, 65, 108, 0.2), rgba(255, 75, 43, 0.2));
+            backdrop-filter: blur(10px);
+            border: 2px solid #FF416C;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 50px;
+            display: flex;
+            align-items: center;
+        }
+        .warning-icon { font-size: 3em; margin-right: 20px; }
+
+        .content-block {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 25px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .content-block h2 {
+            font-size: 2.5em;
+            color: #89f7fe;
+            margin-bottom: 25px;
+        }
+
+        .type-card {
+            background: linear-gradient(145deg, rgba(42, 42, 114, 0.6), rgba(0, 159, 253, 0.3));
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border-left: 5px solid #00c6ff;
+            transition: transform 0.3s;
+        }
+        .type-card:hover { transform: translateY(-10px); }
+
+        .type-card h3 { color: #ff9a44; font-size: 1.8em; margin-bottom: 15px; }
+        
+        dt { color: #00c6ff; font-weight: bold; font-size: 1.1em; margin-top: 15px; }
+        dd { margin-left: 20px; margin-bottom: 10px; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(rgba(52, 211, 153, 0.1), rgba(16, 185, 129, 0.2));
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid #34d399;
+        }
+        .stat-number { font-size: 3em; font-weight: 800; color: #34d399; display: block; }
+
+        nav {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 30px;
+        }
+
+        nav a {
+            display: inline-block;
+            padding: 20px 50px;
+            background: linear-gradient(to right, #8e2de2, #4a00e0);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.5);
+        }
+
+        nav a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(138, 43, 226, 0.7);
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5em; }
+            .warning-banner { flex-direction: column; text-align: center; }
+            .warning-icon { margin-bottom: 15px; margin-right: 0; }
+            nav a { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span class="marquee-item">🧠 Salud Mental Importa</span>
+            <span class="marquee-item">💪 Eres Fuerte</span>
+            <span class="marquee-item">🥗 Alimentación Consciente</span>
+            <span class="marquee-item">🤝 Busca Apoyo</span>
+            <span class="marquee-item">✨ Tu Bienestar es Prioridad</span>
+            <span class="marquee-item">🧠 Salud Mental Importa</span>
+            <span class="marquee-item">💪 Eres Fuerte</span>
+            <span class="marquee-item">🥗 Alimentación Consciente</span>
+            <span class="marquee-item">🤝 Busca Apoyo</span>
+            <span class="marquee-item">✨ Tu Bienestar es Prioridad</span>
+        </div>
+    </div>
+
+    <main>
+        <header>
+            <h1>Trastornos Alimenticios</h1>
+            <p>Información esencial para la prevención y concientización</p>
+        </header>
+
+        <article>
+            <div class="warning-banner">
+                <div class="warning-icon">⚠️</div>
+                <div>
+                    <h2>Atención Importante</h2>
+                    <p>Los trastornos alimenticios son enfermedades mentales graves que afectan la salud física y emocional. No son una elección, sino condiciones médicas que requieren tratamiento profesional.</p>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h2>¿Qué son?</h2>
+                <p>Se definen como alteraciones graves en la conducta alimentaria. Se caracterizan por una preocupación extrema por el peso, la figura corporal y la alimentación.</p>
+                <br>
+                <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=800&fit=crop" alt="Imagen conceptual" style="width:100%; border-radius: 15px; margin-top: 20px;">
+            </div>
+
+            <div class="content-block" style="background: transparent; box-shadow: none; border: none;">
+                <h2>Tipos Principales</h2>
+                
+                <div class="type-card">
+                    <h3>1. Anorexia Nerviosa</h3>
+                    <p>Restricción severa de la ingesta de alimentos, miedo intenso a ganar peso y percepción distorsionada del propio cuerpo.</p>
+                    <dl>
+                        <dt>Características principales:</dt>
+                        <dd>Pérdida de peso extrema y deliberada</dd>
+                        <dd>Miedo intenso a aumentar de peso</dd>
+                        <dd>Distorsión de la imagen corporal</dd>
+                    </dl>
+                </div>
+
+                <div class="type-card" style="border-left-color: #ff5858;">
+                    <h3 style="color: #ff5858;">2. Bulimia Nerviosa</h3>
+                    <p>Episodios recurrentes de atracones seguidos de conductas compensatorias como vómito autoinducido o ejercicio excesivo.</p>
+                    <dl>
+                        <dt>Características principales:</dt>
+                        <dd>Sensación de pérdida de control al comer</dd>
+                        <dd>Conductas compensatorias (vómitos, laxantes)</dd>
+                        <dd>Fluctuaciones de peso</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h2>📊 Datos Clave</h2>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-number">12-25</span>
+                        <p>Años es la edad de inicio más frecuente (90% de los casos).</p>
+                    </div>
+                    <div class="stat-box" style="border-color: #f857a6; background: linear-gradient(rgba(248, 87, 166, 0.1), rgba(248, 87, 166, 0.2));">
+                        <span class="stat-number" style="color: #f857a6;">Alta</span>
+                        <p>Tasa de mortalidad entre enfermedades mentales.</p>
+                    </div>
+                    <div class="stat-box" style="border-color: #4a00e0; background: linear-gradient(rgba(74, 0, 224, 0.1), rgba(74, 0, 224, 0.2));">
+                        <span class="stat-number" style="color: #4a00e0;">Posible</span>
+                        <p>La recuperación total con el tratamiento adecuado.</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav>
+                <a href="pagina4.html">➡️ Señales de Alerta y Prevención</a>
+            </nav>
+        </article>
+    </main>
+</body>
+</html>

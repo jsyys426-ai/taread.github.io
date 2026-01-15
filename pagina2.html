@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenid@ - Un Espacio de Cuidado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            /* Degradado azul cielo vibrante */
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Círculos decorativos de fondo */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            z-index: 0;
+        }
+        body::before {
+            width: 400px; height: 400px;
+            background: rgba(255, 255, 255, 0.2);
+            top: -100px; left: -100px;
+        }
+        body::after {
+            width: 300px; height: 300px;
+            background: rgba(255, 255, 255, 0.2);
+            bottom: -50px; right: -50px;
+        }
+
+        .card {
+            position: relative;
+            z-index: 2;
+            /* Efecto Glassmorphism pronunciado */
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 40px;
+            padding: 4rem 3rem;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 30px 70px rgba(102, 166, 255, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            animation: cardEntrance 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+            transform: translateY(50px);
+            opacity: 0;
+        }
+
+        @keyframes cardEntrance {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            /* Degradado de texto vibrante */
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .heart-container {
+            position: relative;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 2rem 0;
+        }
+
+        .heart-symbol {
+            font-size: 6rem;
+            z-index: 2;
+            animation: heartBeat 1.5s ease-in-out infinite;
+            text-shadow: 0 10px 20px rgba(0, 198, 255, 0.4);
+        }
+
+        /* Onda expansiva detrás del corazón */
+        .heart-ripple {
+            position: absolute;
+            width: 100px; height: 100px;
+            background: rgba(0, 198, 255, 0.3);
+            border-radius: 50%;
+            z-index: 1;
+            animation: ripple 1.5s ease-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.15); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.15); }
+        }
+        @keyframes ripple {
+            from { transform: scale(0.8); opacity: 1; }
+            to { transform: scale(2.5); opacity: 0; }
+        }
+
+        .welcome-text {
+            font-size: 1.4rem;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            color: #2d3748;
+            font-weight: 500;
+        }
+
+        .btn-continue {
+            padding: 1.2rem 3.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 15px 30px rgba(0, 114, 255, 0.4);
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-continue:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 114, 255, 0.6);
+        }
+
+        .redirect-info {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            color: #4a5568;
+            background: rgba(255,255,255,0.5);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        .countdown-circle {
+            display: inline-block;
+            width: 40px; height: 40px;
+            line-height: 40px;
+            background: #0072ff;
+            color: white;
+            border-radius: 50%;
+            font-weight: 800;
+            margin-left: 10px;
+        }
+
+        @media (max-width: 680px) {
+            h1 { font-size: 2.8rem; }
+            .card { padding: 3rem 1.5rem; }
+            .welcome-text { font-size: 1.2rem; }
+            .heart-symbol { font-size: 5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1 id="saludo">¡Bienvenid@!</h1>
+        
+        <div class="heart-container">
+            <div class="heart-ripple"></div>
+            <span class="heart-symbol">💙</span>
+        </div>
+        
+        <p class="welcome-text">
+            Se presenta un espacio seguro y lleno de atención para abordar los trastornos alimenticios.
+            Juntos es posible entender, apoyar y avanzar con respeto y esperanza.
+        </p>
+
+        <button class="btn-continue" id="continuar">Comenzar Experiencia</button>
+        
+        <div class="redirect-info">
+            Redirección automática en <span class="countdown-circle" id="countdown">5</span>
+        </div>
+    </div>
+
+    <script>
+        const nombre = sessionStorage.getItem('nombreUsuario') || 'Visitante';
+        document.getElementById('saludo').textContent = `¡Hola, ${nombre}!`;
+
+        document.getElementById('continuar').onclick = () => {
+            window.location.href = 'pagina3.html';
+        };
+
+        let seconds = 5;
+        const countdownElement = document.getElementById('countdown');
+        const countdownInterval = setInterval(() => {
+            seconds--;
+            countdownElement.textContent = seconds;
+            if (seconds <= 0) {
+                clearInterval(countdownInterval);
+                window.location.href = 'pagina3.html';
+            }
+        }, 1000);
+
+        setTimeout(() => { window.location.href = 'pagina3.html'; }, 5000);
+    </script>
+</body>
+</html>

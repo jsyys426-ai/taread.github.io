@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienestar y Salud Mental - Inicio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #6366f1; --secondary: #a855f7; --accent: #ec4899; --glass: rgba(255, 255, 255, 0.9); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: linear-gradient(-45deg, #6366f1, #a855f7, #ec4899, #22d3ee); background-size: 400% 400%; animation: gradientBG 15s ease infinite; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .main-container { background: var(--glass); backdrop-filter: blur(15px); border-radius: 30px; max-width: 900px; width: 100%; box-shadow: 0 25px 50px rgba(0,0,0,0.2); overflow: hidden; border: 1px solid rgba(255,255,255,0.3); animation: fadeIn 1.2s ease-out; }
+        .hero-banner { position: relative; height: 250px; background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1471&auto=format&fit=crop') center/cover; }
+        .content { padding: 40px; text-align: center; }
+        h1 { color: #1e1b4b; font-size: 2.5rem; font-weight: 800; margin-bottom: 15px; background: linear-gradient(to right, #4338ca, #7e22ce); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; max-width: 650px; margin: 30px auto; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 4px solid white; background: #000; }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+        input[type="text"] { width: 100%; max-width: 500px; padding: 18px 25px; border-radius: 50px; border: 2px solid #e5e7eb; font-size: 1rem; outline: none; text-align: center; margin-bottom: 20px; }
+        button { background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); color: white; padding: 18px 50px; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: 0.4s; text-transform: uppercase; }
+        footer { margin-top: 40px; font-size: 0.9rem; color: #6b7280; border-top: 1px solid #e5e7eb; padding-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="hero-banner"></div>
+        <div class="content">
+            <h1>Bienestar Estudiantil y Prevención</h1>
+            <p>Se presenta un sitio académico especializado en la sensibilización sobre la Salud Mental y los TCA.</p>
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/IFle81FrQNM" allowfullscreen></iframe>
+            </div>
+            <input type="text" id="userName" placeholder="Escribe tu nombre aquí...">
+            <br>
+            <button onclick="continuar()">Comenzar Experiencia</button>
+            <footer>
+                <p><strong>U.E. DOLORES SUCRE</strong></p>
+                <p>Proyecto Educativo para la Prevención de Trastornos de la Conducta Alimentaria.</p>
+            </footer>
+        </div>
+    </div>
+    <script>
+        function continuar() {
+            const user = document.getElementById('userName').value.trim();
+            if(!user) return alert('Por favor ingresa tu nombre.');
+            sessionStorage.setItem('nombreUsuario', user);
+            window.location.href = 'saludo.html';
+        }
+    </script>
+</body>
+</html>

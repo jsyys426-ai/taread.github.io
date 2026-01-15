@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursos de Ayuda - Portal Educativo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --soft-bg: #f8fafc; --accent: #8b5cf6; --green: #10b981; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--soft-bg); color: #334155; }
+
+        .hero { 
+            background: linear-gradient(rgba(139, 92, 246, 0.8), rgba(139, 92, 246, 0.8)), url('https://images.unsplash.com/photo-1573497620053-ea5300f94f21?q=80&w=1470&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            height: 300px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff;
+            border-radius: 0 0 50px 50px;
+        }
+        .hero h1 { font-size: 2.5rem; font-weight: 800; padding: 0 20px; }
+
+        .container { max-width: 1000px; margin: -50px auto 0; padding: 20px; }
+
+        /* Tarjeta de Juego Estilo Consola */
+        .game-console {
+            background: #1e293b; padding: 20px; border-radius: 35px;
+            border: 8px solid #334155; box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            margin-bottom: 50px;
+        }
+        .game-console iframe { width: 100%; height: 550px; border: none; border-radius: 20px; background: #fff; }
+
+        /* Servicios DECE */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
+        .service-card { background: #fff; padding: 25px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border-top: 5px solid var(--accent); }
+        .service-card h3 { color: var(--accent); margin-bottom: 10px; }
+
+        .hope-banner { background: var(--green); color: #fff; padding: 30px; border-radius: 25px; text-align: center; margin-top: 40px; }
+
+        nav { display: flex; justify-content: center; margin-top: 40px; padding-bottom: 40px; }
+        .btn-final { text-decoration: none; background: var(--accent); color: #fff; padding: 15px 40px; border-radius: 50px; font-weight: 800; text-transform: uppercase; box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3); }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>💚 Recursos y Red de Apoyo</h1>
+    </div>
+
+    <div class="container">
+        <div class="game-console">
+            <h2 style="color: #fff; text-align: center; margin-bottom: 15px;">🎮 DESAFÍO: Salud y Bienestar</h2>
+            <iframe src="https://es.educaplay.com/recursos-educativos/27369178-enigma_de_trastornos_alimentarios.html" allowfullscreen></iframe>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h2>Servicios Institucionales (DECE)</h2>
+            <p>La Unidad Educativa Dolores Sucre brinda apoyo integral a todos los estudiantes.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>🩺 Apoyo Psicológico</h3>
+                <p>Contamos con profesionales listos para escucharte en un ambiente de total confidencialidad.</p>
+            </div>
+            <div class="service-card">
+                <h3>🥗 Guía Nutricional</h3>
+                <p>Talleres y charlas para entender la importancia de una alimentación balanceada y real.</p>
+            </div>
+            <div class="service-card">
+                <h3>👥 Grupos de Apoyo</h3>
+                <p>Espacios seguros para compartir experiencias y fortalecer la autoestima escolar.</p>
+            </div>
+        </div>
+
+        <div class="hope-banner">
+            <h2>"La recuperación es un camino que no tienes que recorrer a solas"</h2>
+            <p style="margin-top: 10px;">Tu bienestar es nuestra prioridad más grande.</p>
+        </div>
+
+        <nav>
+            <a href="pagina6.html" class="btn-final">Finalizar Recorrido →</a>
+        </nav>
+    </div>
+</body>
+</html>
